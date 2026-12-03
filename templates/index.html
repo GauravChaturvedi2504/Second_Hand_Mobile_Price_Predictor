@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mobile Price Predictor | AI/ML Project</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Mobile Price Predictor
+            </div>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#predict">Predict Price</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                MACHINE LEARNING POWERED
+            </p>
+
+            <h1>
+                Find the Right Price
+                for Your <span>Second-Hand Mobile</span>
+            </h1>
+
+            <p>
+                Estimate the resale value of your used smartphone
+                based on its specifications, age and condition.
+            </p>
+
+            <a href="#predict" class="btn">
+                Predict Mobile Price
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Prediction Section -->
+    <section class="predict-section" id="predict">
+
+        <div class="section-heading">
+
+            <h2>Mobile Price Prediction</h2>
+
+            <p>Enter your smartphone details below</p>
+
+        </div>
+
+
+        <div class="form-container">
+
+            <form id="predictionForm" action="/predict" method="POST">
+
+                <div class="form-grid">
+
+
+                    <!-- Brand -->
+                    <div class="form-group">
+
+                        <label for="brand">Mobile Brand</label>
+
+                        <select id="brand" name="brand" required>
+
+                            <option value="">Select Brand</option>
+
+                            <option value="Samsung">Samsung</option>
+                            <option value="Xiaomi">Xiaomi</option>
+                            <option value="Apple">Apple</option>
+                            <option value="OnePlus">OnePlus</option>
+                            <option value="Vivo">Vivo</option>
+                            <option value="Oppo">Oppo</option>
+                            <option value="Realme">Realme</option>
+                            <option value="Motorola">Motorola</option>
+                            <option value="Google">Google</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- RAM -->
+                    <div class="form-group">
+
+                        <label for="ram_gb">RAM</label>
+
+                        <select id="ram_gb" name="ram_gb" required>
+
+                            <option value="">Select RAM</option>
+
+                            <option value="4">4 GB</option>
+                            <option value="6">6 GB</option>
+                            <option value="8">8 GB</option>
+                            <option value="12">12 GB</option>
+                            <option value="16">16 GB</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Storage -->
+                    <div class="form-group">
+
+                        <label for="storage_gb">Storage</label>
+
+                        <select id="storage_gb" name="storage_gb" required>
+
+                            <option value="">Select Storage</option>
+
+                            <option value="64">64 GB</option>
+                            <option value="128">128 GB</option>
+                            <option value="256">256 GB</option>
+                            <option value="512">512 GB</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Age in Months -->
+                    <div class="form-group">
+
+                        <label for="age_months">Mobile Age (Months)</label>
+
+                        <input
+                            type="number"
+                            id="age_months"
+                            name="age_months"
+                            placeholder="e.g. 12"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Condition -->
+                    <div class="form-group">
+
+                        <label for="condition">Mobile Condition</label>
+
+                        <select id="condition" name="condition" required>
+
+                            <option value="">Select Condition</option>
+
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                            <option value="like_new">Like New</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Box -->
+                    <div class="form-group">
+
+                        <label for="has_box">Original Box Available?</label>
+
+                        <select id="has_box" name="has_box" required>
+
+                            <option value="">Select Option</option>
+
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Bill -->
+                    <div class="form-group">
+
+                        <label for="has_bill">Original Bill Available?</label>
+
+                        <select id="has_bill" name="has_bill" required>
+
+                            <option value="">Select Option</option>
+
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Predict Button -->
+                <button type="submit" class="predict-btn">
+
+                    Predict Estimated Price
+
+                </button>
+
+            </form>
+
+
+            <!-- Prediction Result -->
+            <div class="result-box" id="result">
+
+                <h3>Estimated Resale Price</h3>
+
+                {% if predicted_price is defined %}
+
+                    <p id="price">
+                        ₹ {{ "{:,.2f}".format(predicted_price) }}
+                    </p>
+
+                    <span id="resultMessage">
+                        Your estimated mobile resale price.
+                    </span>
+
+                {% else %}
+
+                    <p id="price">₹ --</p>
+
+                    <span id="resultMessage">
+                        Your predicted price will appear here.
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Mobile Price Predictor | AI/ML Project
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
